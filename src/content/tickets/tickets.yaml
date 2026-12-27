@@ -4,9 +4,9 @@ note: "Prices rise the closer we get to the event, so book early!"
 # The pricing periods, left to right. Every ticket below needs one price per period.
 tiers:
   - name: "Early bird"
-    until: "until midnight Sunday 11th October"
+    until: "until midnight Friday 1st October"
   - name: "Advance"
-    until: "until midnight Saturday 31st October"
+    until: "until midnight Sunday 31st October"
   - name: "Final week"
     until: "from 1st November"
 tickets:
