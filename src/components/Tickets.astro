@@ -12,9 +12,9 @@ const shortUrl = t.ticketTailorUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/
   <div class="container">
     <SectionHeading icon={s.icon} title={s.title} />
     <s.Content />
-    <h2 class="title is-4 mt-5">Ticket prices</h2>
+    <h3 class="title is-4 mt-5">Ticket prices</h3>
     <p>{t.note}</p>
-    <div class="table-container mt-3">
+    <div class="table-container mt-3" tabindex="0" role="region" aria-label="Ticket prices table">
       <table class="table is-striped is-fullwidth">
         <thead>
           <tr>

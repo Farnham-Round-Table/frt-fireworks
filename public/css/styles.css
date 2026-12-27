@@ -322,6 +322,72 @@ summary {
     background: #f00;
 }
 
+/* ---- Accessibility ---- */
+
+/* Skip link: hidden until it receives keyboard focus */
+.skip-link {
+    position: absolute;
+    left: .5rem;
+    top: -4rem;
+    z-index: 100;
+    padding: .75rem 1rem;
+    background: #000;
+    color: #fff;
+    font-weight: bold;
+}
+.skip-link:focus {
+    top: .5rem;
+}
+main:focus {
+    outline: none;
+}
+
+/* Links inside text must not rely on colour alone */
+main p a:not(.button),
+main li a:not(.button),
+main td a:not(.button),
+main summary a,
+footer p a:not(.social-icon-link) {
+    text-decoration: underline;
+}
+
+/* Stop long URLs and the video thumbnail causing sideways scrolling on small screens */
+main a,
+main p,
+main li {
+    overflow-wrap: anywhere;
+}
+.video-facade .video-play img {
+    max-width: 100%;
+}
+.video-facade .video-play {
+    overflow: hidden;
+}
+
+/* Visible keyboard focus for the scrollable ticket table */
+.table-container:focus-visible {
+    outline: 3px solid #1f2933;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Yellow subtitle text on the white cards fails contrast; use a dark amber (icons keep the normal orange) */
+.card .subtitle.has-text-warning {
+    color: #8a5300 !important;
+}
+
 /* What's On: compact running order (two columns from tablet width) */
 .whatson-list {
   list-style: none;

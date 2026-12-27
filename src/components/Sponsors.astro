@@ -35,14 +35,14 @@ const groups = await Promise.all(
         const tabletCols = Math.min(desktopCols, 2);
         return (
         <>
-          <h2 class={`title is-4${i > 0 ? ' mt-5' : ''}`}>{g.title}</h2>
+          <h3 class={`title is-4${i > 0 ? ' mt-5' : ''}`}>{g.title}</h3>
           <div class={`fixed-grid has-1-cols-mobile has-${tabletCols}-cols-tablet has-${desktopCols}-cols-desktop`}>
             <div class="grid">
               {g.sponsors.map((sp) => (
                 <div class={`cell${g.columns === 1 ? ' sponsor-featured-cell' : ''}`}>
                   <div class={`card${g.columns === 1 ? ' sponsor-featured' : ''}`}>
                     <div class="card-header">
-                      <h3 class="card-header-title">{sp.name}</h3>
+                      <h4 class="card-header-title">{sp.name}</h4>
                     </div>
                     <div class="card-image">
                       {sp.logo ? (
