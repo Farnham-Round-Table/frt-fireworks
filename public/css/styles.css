@@ -354,3 +354,111 @@ summary {
     break-inside: avoid;
   }
 }
+
+/* Dark mode: follows the browser/device setting (Bulma handles most colours) */
+@media (prefers-color-scheme: dark) {
+    .section:nth-of-type(even) {
+        background: #1c1f24;
+    }
+
+    /* Logos are often dark on transparent, so keep them on a light panel */
+    .card-image {
+        background: #fff;
+    }
+
+    .navbar-brand > a.navbar-item:not(:hover) {
+        background-color: transparent !important;
+    }
+
+    .navbar-burger,
+    .navbar-burger:hover {
+        color: #291d00;
+    }
+
+    /* Higher-contrast links on dark backgrounds */
+    :root {
+        --bulma-link-text: #8ec5ff;
+        --bulma-link-text-hover: #c4e0ff;
+    }
+
+    a:not(.button):not(.navbar-item):not(.navbar-link):not(.navbar-burger) {
+        color: #8ec5ff;
+    }
+
+    a:not(.button):not(.navbar-item):not(.navbar-link):not(.navbar-burger):hover {
+        color: #c4e0ff;
+    }
+
+    .social-icon-link:hover,
+    .social-icon-link:focus {
+        background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .sponsor-placeholder {
+        border-color: #5a5f66;
+    }
+
+    .sponsor-logo-pending {
+        background: #2a2d32;
+        color: #a0a4aa;
+    }
+
+    .whatson-item {
+        border-bottom-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .map-park {
+        fill: #243225;
+        stroke: #3b5338;
+    }
+
+    .map-firework-enclosure {
+        fill: #3a2523;
+        stroke: #6b3f3a;
+    }
+
+    .map-road {
+        stroke: #4a4741;
+    }
+
+    .zone-label-dark {
+        fill: #e8eaed;
+    }
+
+    .map-zone:hover rect,
+    .map-zone:hover circle,
+    .map-zone:focus rect,
+    .map-zone:focus circle,
+    .map-zone.is-active rect,
+    .map-zone.is-active circle {
+        stroke: #fff;
+    }
+
+    .map-legend-item {
+        background: #2a2d32;
+        border-color: #484c52;
+        color: inherit;
+    }
+
+    .map-legend-swatch {
+        outline: 1px solid #6b7078;
+    }
+
+    .map-legend-item:hover,
+    .map-legend-item:focus,
+    .map-legend-item.is-active {
+        border-color: #fff;
+    }
+
+    .map-legend-item.is-active {
+        background: #3a3520;
+    }
+
+    .map-zone circle[fill="#1f2933"] {
+        fill: #e8eaed;
+    }
+
+    #tt-tickets-widget {
+        color-scheme: light;
+    }
+}
