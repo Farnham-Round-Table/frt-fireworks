@@ -6,4 +6,4 @@ showInvitation: true
 invitationTitle: "Become a Community Supporter"
 ---
 
-Join Specsavers Farnham and The Little Gym Farnham in supporting Farnham Fireworks. Email [fireworks@farnhamroundtable.org.uk](mailto:fireworks@farnhamroundtable.org.uk) to find out more.
+Support Farnham Fireworks as a Community Supporter. Email [fireworks@farnhamroundtable.org.uk](mailto:fireworks@farnhamroundtable.org.uk) to find out more.
