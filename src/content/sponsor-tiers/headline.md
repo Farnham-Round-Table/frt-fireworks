@@ -2,7 +2,7 @@
 title: "Headline Partner"
 order: 10
 columns: 1
-showInvitation: false
+showInvitation: true
 invitationTitle: "Become our Headline Partner"
 ---
 
