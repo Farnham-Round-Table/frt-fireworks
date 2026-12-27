@@ -362,13 +362,26 @@ summary {
     }
 
     /* Logos are often dark on transparent, so keep them on a light panel */
-    .card-image,
-    .navbar-brand .navbar-item img {
+    .card-image {
         background: #fff;
     }
 
-    .navbar-brand .navbar-item img {
-        border-radius: 4px;
+    .navbar-brand > a.navbar-item:not(:hover) {
+        background-color: transparent !important;
+    }
+
+    /* Higher-contrast links on dark backgrounds */
+    :root {
+        --bulma-link-text: #8ec5ff;
+        --bulma-link-text-hover: #c4e0ff;
+    }
+
+    a:not(.button):not(.navbar-item):not(.navbar-link) {
+        color: #8ec5ff;
+    }
+
+    a:not(.button):not(.navbar-item):not(.navbar-link):hover {
+        color: #c4e0ff;
     }
 
     .social-icon-link:hover,
