@@ -383,8 +383,8 @@ main li {
     }
 }
 
-/* Yellow text on the white cards fails contrast; use a dark amber instead */
-.card .has-text-warning {
+/* Yellow subtitle text on the white cards fails contrast; use a dark amber (icons keep the normal orange) */
+.card .subtitle.has-text-warning {
     color: #8a5300 !important;
 }
 
