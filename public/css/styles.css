@@ -370,17 +370,22 @@ summary {
         background-color: transparent !important;
     }
 
+    .navbar-burger,
+    .navbar-burger:hover {
+        color: #291d00;
+    }
+
     /* Higher-contrast links on dark backgrounds */
     :root {
         --bulma-link-text: #8ec5ff;
         --bulma-link-text-hover: #c4e0ff;
     }
 
-    a:not(.button):not(.navbar-item):not(.navbar-link) {
+    a:not(.button):not(.navbar-item):not(.navbar-link):not(.navbar-burger) {
         color: #8ec5ff;
     }
 
-    a:not(.button):not(.navbar-item):not(.navbar-link):hover {
+    a:not(.button):not(.navbar-item):not(.navbar-link):not(.navbar-burger):hover {
         color: #c4e0ff;
     }
 
