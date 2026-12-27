@@ -28,8 +28,11 @@ const site = (await getEntry('site', 'site'))!.data;
     <script is:inline defer src="/js/map.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <Nav />
-    <slot />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
     <Footer />
   </body>
 </html>

@@ -20,17 +20,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   zones.forEach(zone => {
-    zone.setAttribute('tabindex', '0');
-    zone.setAttribute('role', 'button');
-    zone.setAttribute('aria-label', zone.dataset.name + '. ' + zone.dataset.desc);
-
+    // The SVG is a picture for mouse and touch users. Keyboard and screen reader
+    // users get the same information from the list of buttons below the map.
     zone.addEventListener('click', () => activate(zone));
-    zone.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        activate(zone);
-      }
-    });
 
     const swatch = zone.querySelector('rect, circle');
     const color = swatch ? swatch.getAttribute('fill') : '#cccccc';
@@ -42,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     legendItem.innerHTML = '<span class="map-legend-swatch" style="background:' + color + '"></span>' + zone.dataset.name;
     legendItem.addEventListener('click', () => {
       activate(zone);
-      zone.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+      zone.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center', inline: 'center' });
     });
 
     legend.appendChild(legendItem);
