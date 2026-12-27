@@ -28,10 +28,15 @@ const groups = await Promise.all(
     <SectionHeading icon={s.icon} title={s.title} />
     <s.Content />
     {
-      groups.map((g, i) => (
+      groups.map((g, i) => {
+        // Fewer cards than columns: shrink the grid so the cards fill the row
+        const cardCount = g.sponsors.length + (g.showInvitation ? 1 : 0);
+        const desktopCols = Math.max(1, Math.min(g.columns, cardCount));
+        const tabletCols = Math.min(desktopCols, 2);
+        return (
         <>
           <h3 class={`title is-4${i > 0 ? ' mt-5' : ''}`}>{g.title}</h3>
-          <div class={`fixed-grid has-1-cols-mobile has-${g.columns === 1 ? 1 : 2}-cols-tablet has-${g.columns}-cols-desktop`}>
+          <div class={`fixed-grid has-1-cols-mobile has-${tabletCols}-cols-tablet has-${desktopCols}-cols-desktop`}>
             <div class="grid">
               {g.sponsors.map((sp) => (
                 <div class={`cell${g.columns === 1 ? ' sponsor-featured-cell' : ''}`}>
@@ -75,7 +80,8 @@ const groups = await Promise.all(
             </div>
           </div>
         </>
-      ))
+        );
+      })
     }
   </div>
 </section>

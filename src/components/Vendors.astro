@@ -1,9 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { loadSection } from '../lib/sections';
+import { loadSection, loadSingle } from '../lib/sections';
 import SectionHeading from './SectionHeading.astro';
 
 const s = await loadSection('vendors');
+const site = await loadSingle('site', 'site');
 const vendors = (await getCollection('vendors')).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(vendors.map(async (v) => ({ ...v.data, Content: (await render(v)).Content })));
 ---
@@ -40,6 +41,17 @@ const rendered = await Promise.all(vendors.map(async (v) => ({ ...v.data, Conten
           </div>
         ))
       }
+      <div class="column is-12-mobile is-6-tablet is-4-desktop">
+        <div class="card sponsor-placeholder" style="height:100%">
+          <div class="card-content">
+            <p class="title is-5">Become a food or drink vendor</p>
+            <p>
+              Want to serve at Farnham Fireworks? Email{' '}
+              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> to find out more.
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
